@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>{% block title %}Daily Tracker{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a href="{{ url_for('index') }}" class="topnav-brand">Daily Tracker</a>
+      <div class="topnav-links">
+        <a href="{{ url_for('index') }}" class="topnav-link{% if request.endpoint == 'index' %} active{% endif %}">Log Entry</a>
+        <a href="{{ url_for('dashboard') }}" class="topnav-link{% if request.endpoint == 'dashboard' %} active{% endif %}">Dashboard</a>
+      </div>
+    </div>
+  </nav>
+  <main class="container">
+    {% block body %}{% endblock %}
+  </main>
+</body>
+</html>
